@@ -17,7 +17,13 @@
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
-  "CLOCK_PERIOD": 50,
+  "CLOCK_PERIOD": 40,
+
+  "//": "Keep delay cells out of PnR buffering: repair_design otherwise used dlyb_1 as fanout buffers",
+  "EXTRA_EXCLUDED_CELLS": ["gf180mcu_fd_sc_mcu7t5v0__dly*"],
+
+  "//": "Setup margin for the post-CTS timing repair, covering routed parasitics (~3 ns optimistic before)",
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 3.0,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
