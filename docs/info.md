@@ -43,6 +43,8 @@ All `uio` pins are inputs (`uio_oe = 0`). The result register also stores the `s
 
 ## How to test
 
+Clock: up to 25 MHz. The design is signed off at 40 ns across all GF180 process corners; reads need no clock.
+
 1. Reset the design (`rst_n` low for a few clocks), then keep `we = cap = 0`.
 2. Write A: for each byte n = 0..3, set `ui_in` = A byte n, `uio_in[2:0]` = n, `we` = 1 for one clock.
 3. Write B the same way with addresses 4-7.
